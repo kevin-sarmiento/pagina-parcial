@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tutorial compacto: Java & Python</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7dd3fc;--muted:#9ca3af;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,#071029 0%, #081223 60%); color:#e6eef6;}
+    header{padding:28px 24px; display:flex; gap:18px; align-items:center; border-bottom:1px solid rgba(255,255,255,0.03)}
+    header h1{margin:0;font-size:20px}
+    header p{margin:0;color:var(--muted);font-size:14px}
+    .container{display:grid; grid-template-columns:260px 1fr; gap:20px; padding:22px;}
+    nav{position:sticky; top:18px; height:calc(100vh - 80px); overflow:auto; padding:12px; background:var(--card); border-radius:12px; box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    nav a{display:block; padding:8px 10px; color:var(--accent); text-decoration:none; border-radius:8px; margin-bottom:6px}
+    nav a:hover{background:var(--glass)}
+    main{padding:20px;}
+    section.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; margin-bottom:18px; border-radius:10px; box-shadow:0 4px 14px rgba(2,6,23,0.5)}
+    h2{margin-top:0}
+    .muted{color:var(--muted);font-size:13px}
+    pre{background:#08131b;padding:12px;border-radius:8px; overflow:auto; font-size:13px; line-height:1.45}
+    code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, monospace}
+    .row{display:flex; gap:12px; flex-wrap:wrap}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02); color:var(--muted); font-size:13px}
+    footer{padding:12px 24px; color:var(--muted); font-size:13px}
+    @media(max-width:880px){.container{grid-template-columns:1fr;}.container nav{height:auto; position:relative}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Tutorial compacto: Java & Python</h1>
+      <p class="muted">Resumen con ejemplos y notas rápidas — diseñado para estudio y referencia.</p>
+    </div>
+  </header>
+  <div class="container">
+    <nav aria-label="Navegación">
+      <strong class="muted">Java</strong>
+      <a href="#paradigma">Paradigma</a>
+      <a href="#clase">Clase</a>
+      <a href="#metodos-atributos">Métodos y Atributos</a>
+      <a href="#visibilidad">Visibilidad (public/private/protected)</a>
+      <a href="#encapsulamiento">Encapsulamiento (getters/setters)</a>
+      <a href="#constructores">Constructor / Sobrecarga</a>
+      <a href="#herencia">Herencia</a>
+      <a href="#agregacion">Agregación</a>
+      <a href="#abstracto">Métodos/Clases abstractas</a>
+      <a href="#final">final (clases, métodos, atributos)</a>
+      <a href="#interfaces">Interfaces</a>
+      <a href="#excepciones">Excepciones</a>
+      <a href="#hilos">Hilos</a>
+      <a href="#listas">Listas</a>
+      <a href="#enums">Enums</a>
+      <a href="#javafx">JavaFX</a>
+      <a href="#genericos">Genéricos</a>
+      <a href="#serializacion">Serialización y Archivos</a>
+
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03); margin:12px 0">
+      <strong class="muted">Python</strong>
+      <a href="#py-control">Estructuras de control (decisiones, ciclos)</a>
+      <a href="#py-colecciones">Colecciones: listas, tuplas, diccionarios</a>
+
+    </nav>
+
+    <main>
+
+      <section id="paradigma" class="card">
+        <h2>Paradigma</h2>
+        <p>Java es principalmente un lenguaje orientado a objetos (OOP). Principios clave: <span class="pill">Encapsulamiento</span> <span class="pill">Herencia</span> <span class="pill">Polimorfismo</span> <span class="pill">Abstracción</span>.</p>
+        <p class="muted">Idea: modelar el software como objetos que contienen estado (atributos) y comportamiento (métodos).</p>
+      </section>
+
+      <section id="clase" class="card">
+        <h2>Clase</h2>
+        <p>Una clase define la estructura y comportamiento de objetos.</p>
+        <pre><code>// Java - ejemplo de clase
+public class Persona {
+    private String nombre;
+    private int edad;
+
+    public Persona(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    public void saludar(){
+        System.out.println("Hola soy " + nombre);
+    }
+}
+</code></pre>
+      </section>
+
+      <section id="metodos-atributos" class="card">
+        <h2>Métodos y Atributos</h2>
+        <p>Atributos: variables que describen el estado del objeto. Métodos: funciones que describen comportamiento.</p>
+        <pre><code>// Ejemplo de atributos y métodos
+class Cuenta {
+    private double saldo;          // atributo
+
+    public void depositar(double monto){ // método
+        if (monto>0) saldo += monto;
+    }
+
+    public double obtenerSaldo(){
+        return saldo;
+    }
+}
+</code></pre>
+      </section>
+
+      <section id="visibilidad" class="card">
+        <h2>Visibilidad: public, private, protected</h2>
+        <ul>
+          <li><strong>public</strong>: accesible desde cualquier clase.</li>
+          <li><strong>private</strong>: accesible sólo dentro de la misma clase.</li>
+          <li><strong>protected</strong>: accesible dentro del mismo paquete y por subclases.</li>
+        </ul>
+        <pre><code>public class A { public int x; protected int y; private int z; }</code></pre>
+      </section>
+
+      <section id="encapsulamiento" class="card">
+        <h2>Encapsulamiento — getters y setters</h2>
+        <p>Consiste en ocultar el estado interno y exponerlo mediante métodos controlados.</p>
+        <pre><code>class Persona {
+  private String nombre;
+  public String getNombre(){ return nombre; }
+  public void setNombre(String n){ if(n!=null) nombre = n; }
+}
+</code></pre>
+      </section>
+
+      <section id="constructores" class="card">
+        <h2>Constructor y sobrecarga de constructores</h2>
+        <p>El constructor inicializa objetos. Java permite varios constructores (sobrecarga).</p>
+        <pre><code>class Punto{
+  int x,y;
+  public Punto(){ this(0,0); }
+  public Punto(int x,int y){ this.x=x; this.y=y; }
+}
+</code></pre>
+      </section>
+
+      <section id="herencia" class="card">
+        <h2>Herencia</h2>
+        <p>Permite que una clase (subclase) herede atributos y métodos de otra (superclase).</p>
+        <pre><code>class Animal { void comer(){} }
+class Perro extends Animal { void ladrar(){} }
+</code></pre>
+      </section>
+
+      <section id="agregacion" class="card">
+        <h2>Agregación</h2>
+        <p>Relación "tiene un". Un objeto contiene referencias a otros objetos.</p>
+        <pre><code>class Motor{}
+class Coche{
+  private Motor motor; // agregación
+  public Coche(Motor m){ this.motor = m; }
+}
+</code></pre>
+      </section>
+
+      <section id="abstracto" class="card">
+        <h2>Métodos y clases abstractas</h2>
+        <p>Una clase abstracta puede definir métodos sin implementación para que las subclases los implementen.</p>
+        <pre><code>abstract class Figura{
+  abstract double area();
+}
+class Circulo extends Figura{
+  double r; Circulo(double r){this.r=r;} 
+  double area(){ return Math.PI*r*r; }
+}
+</code></pre>
+      </section>
+
+      <section id="final" class="card">
+        <h2>final — clases, métodos, atributos</h2>
+        <p><strong>final</strong> evita que algo sea modificado o extendido.</p>
+        <ul>
+          <li>final class: no se puede heredar.</li>
+          <li>final method: no se puede sobreescribir.</li>
+          <li>final field: constante (referencia inmutable).</li>
+        </ul>
+      </section>
+
+      <section id="interfaces" class="card">
+        <h2>Interfaces</h2>
+        <p>Definen un contrato: métodos que una clase debe implementar. Desde Java 8 pueden tener métodos por defecto y estáticos.</p>
+        <pre><code>interface Volador{ void volar(); }
+class Pajaro implements Volador{ public void volar(){ System.out.println("vuelo"); } }
+</code></pre>
+      </section>
+
+      <section id="excepciones" class="card">
+        <h2>Excepciones</h2>
+        <p>Manejo de errores con try/catch/finally y throws para declarar excepciones.</p>
+        <pre><code>try {
+  int r = 10/0;
+} catch (ArithmeticException e) {
+  System.out.println("No dividir por cero");
+} finally {
+  // código que siempre se ejecuta
+}
+</code></pre>
+      </section>
+
+      <section id="hilos" class="card">
+        <h2>Hilos (Threads)</h2>
+        <p>Para concurrencia. Se puede usar Thread o implementar Runnable.</p>
+        <pre><code>class Tarea implements Runnable{
+  public void run(){ System.out.println("Hola desde hilo"); }
+}
+// usar: new Thread(new Tarea()).start();
+</code></pre>
+      </section>
+
+      <section id="listas" class="card">
+        <h2>Listas</h2>
+        <p>Collection más usada: List (ArrayList, LinkedList).</p>
+        <pre><code>import java.util.*;
+List<String> l = new ArrayList<>();
+l.add("hola");
+for(String s: l) System.out.println(s);
+</code></pre>
+      </section>
+
+      <section id="enums" class="card">
+        <h2>Enums</h2>
+        <p>Tipos enumerados — representan constantes con nombre.</p>
+        <pre><code>enum Dia { LUNES, MARTES, MIERCOLES }
+Dia hoy = Dia.LUNES;
+</code></pre>
+      </section>
+
+      <section id="javafx" class="card">
+        <h2>JavaFX — breve</h2>
+        <p>Framework para interfaces gráficas en Java. Estructura típica: Application &amp; start(Stage primaryStage).</p>
+        <pre><code>import javafx.application.Application;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
+
+public class App extends Application{
+  public void start(Stage s){
+    Button b = new Button("Hola");
+    StackPane p = new StackPane(b);
+    s.setScene(new Scene(p,320,200));
+    s.show();
+  }
+}
+</code></pre>
+      </section>
+
+      <section id="genericos" class="card">
+        <h2>Genéricos</h2>
+        <p>Permiten definir tipos parametrizados para mayor seguridad de tipos.</p>
+        <pre><code>List<String> lista = new ArrayList<>();
+public class Caja<T>{ private T val; public void set(T v){val=v;} public T get(){return val;} }
+</code></pre>
+      </section>
+
+      <section id="serializacion" class="card">
+        <h2>Serialización y manejo de archivos</h2>
+        <p>Serializar: convertir objetos a bytes (Serializable). Manejo de archivos con streams (FileInputStream, FileOutputStream, FileReader, FileWriter, BufferedReader/Writer).</p>
+        <pre><code>// Serialización simple
+import java.io.*;
+class Persona implements Serializable{
+  private String nombre; private int edad;
+}
+// escribir: ObjectOutputStream o usar JSON con bibliotecas (Gson, Jackson)
+</code></pre>
+      </section>
+
+      <!-- Python -->
+      <section id="py-control" class="card">
+        <h2>Python — Estructuras de control: decisiones y ciclos</h2>
+        <p>if / elif / else y bucles for / while. Ejemplos:</p>
+        <pre><code># decisiones
+x = 10
+if x &gt; 0:
+    print("positivo")
+elif x == 0:
+    print("cero")
+else:
+    print("negativo")
+
+# ciclo for
+for i in range(5):
+    print(i)
+
+# while
+n = 3
+while n &gt; 0:
+    print(n)
+    n -= 1
+</code></pre>
+      </section>
+
+      <section id="py-colecciones" class="card">
+        <h2>Python — Listas, Tuplas, Diccionarios</h2>
+        <p>Resumen rápido con ejemplos:</p>
+        <pre><code># Lista (mutable)
+lista = [1,2,3]
+lista.append(4)
+
+# Tupla (inmutable)
+tupla = (1,2,3)
+
+# Diccionario (mapa clave:valor)
+dic = {'nombre':'Ana', 'edad':25}
+print(dic['nombre'])
+</code></pre>
+      </section>
+
+      <footer class="muted">
+        <p>¿Quieres que adapte el contenido a tu nivel (más ejemplos, ejercicios, o una versión imprimible)? Puedo generar también una versión con archivos separados o con snippets descargables.</p>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
